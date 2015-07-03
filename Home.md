@@ -1,40 +1,67 @@
-##REST API
-###简介
-* 请求过程 [`Trade-API-Method`](REST-Trade-API-Method)<br>
-* 代码示例 [`Code-Instance`](REST-Code-Instance)<br>
-* 错误代码 [`Error-Code`](REST-Error-Code)<br>
+##分时行情数据接口（K线）
+###数据文件：
+[BTC] `http://api.huobi.com/staticmarket/btc_kline_[period]_json.js`
 
-###REST交易API
-* 获取个人资产信息 [`get_account_info`](REST-get_account_info)<br>
-* 获取所有正在进行的委托 [`get_orders`](REST-get_orders)<br>
-* 获取委托详情 [`order_info`](REST-order_info)<br>
-* 买入 [`buy`](REST-buy)<br>
-* 卖出 [`sell`](REST-sell)<br>
-* 买入(市价单) [`buy_market`](REST-buy_market)<br>
-* 卖出(市价单) [`sell_market`](REST-sell_market)<br>
-* 取消委托单 [`cancel_order`](REST-cancel_order)<br>
-* 修改订单 [`modify_order`](REST-modify_order)<br>
-* 查询个人最新10条成交订单 [`get_new_deal_orders`](REST-get_new_deal_orders)<br>
-* 根据trade_id查询oder_id [`get_order_id_by_trade_id`](REST-get_order_id_by_trade_id)<br>
-* 提币BTC/LTC [`withdraw_coin`](REST-withdraw_coin)<br>
-* 取消提币BTC/LTC [`cancel_withdraw_coin`](REST-cancel_withdraw_coin)<br>
-* 查询提币BTC/LTC [`get_withdraw_coin_result`](REST-get_withdraw_coin_result)<br> 
+[LTC] `http://api.huobi.com/staticmarket/ltc_kline_[period]_json.js`
 
-###REST行情API
-* 分时行情图 [`Interval`](REST-Interval)<br>
-* 实时行情图 [`Candlestick-Chart`](REST-Candlestick-Chart)<br>
-* 买卖盘和实时成交数据 [`Order-Book-and-TAS`](REST-Order-Book-and-TAS)<br>
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th width='25%'>period 参数</th>
+        <th>说明</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <th>001</th>
+        <td>1分钟线</td>
+    </tr>
+    <tr>
+        <th>005</th>
+        <td>5分钟</td>
+    </tr>
+    <tr>
+        <th>015</th>
+        <td>15分钟</td>
+    </tr>
+    <tr>
+        <th>030</th>
+        <td>30分钟</td>
+    </tr>
+    <tr>
+        <th>060</th>
+        <td>60分钟</td>
+    </tr>
+    <tr>
+        <th>100</th>
+        <td>日线</td>
+    </tr>
+    <tr>
+        <th>200</th>
+        <td>周线</td>
+    </tr>
+    <tr>
+        <th>300</th>
+        <td>月线</td>
+    </tr>
+    <tr>
+        <th>400</th>
+        <td>年线</td>
+    </tr>
+    <tr>
+    	<th>例如</th>
+        <td>
+            [BTC] http://api.huobi.com/staticmarket/btc_kline_005_json.js<br>
+            [LTC] http://api.huobi.com/staticmarket/ltc_kline_005_json.js
+        </td>
+    </tr>
+    </tbody>
+</table>
+###数据格式:（json）
+```javascript
+[["20140417095000000",3297,3305,3290,3303,386.3926],...]
+```
 
-##FIX行情交易API（V2）
-* 火币FIX API简介[`General`](FIX-v2-General)<br>
-* 会话管理 [`Session`](FIX-v2-Session)<br>
-* 交易接口 [`Trading Interface`](FIX-v2-Trading Interface)<br>
-* 行情接口 [`Market-Data-Interface`](FIX-v2-Market-Data-Interface)<br>
-* 异常返回消息[`FIX-v2-Reject`](FIX-v2-Reject)<br>
-* API参考实例 [`API-instances`](FIX-v2-API-instances)<br>
-
-##WebSocket行情API
-* 引言 [`General`](WebSocket-General)<br>
-* 行情API使用说明 [`Market-API-introduction`](WebSocket-Market-API-introduction)<br>
-* 数据格式 [`Data-formats`](WebSocket-Data-formats)<br>
-* API参考实例 [`API-instances`](WebSocket-API-instances)<br>
+日期时间，开盘价，最高价，最低价，收盘价，成交量
+###用例：
+![行情图例](https://static.huobi.com/img/help/market_help_img1.png)
